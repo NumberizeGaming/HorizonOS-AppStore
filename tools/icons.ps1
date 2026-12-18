@@ -70,6 +70,19 @@ $draw = @{
         foreach ($k in 1, 2, 4, 5) { $g.FillRectangle((Brush "201c2c"), [float](5 + $k * 22 / 6 - 1.6), 8, 3.2, 10) }
         $g.FillRectangle((Brush "ffd166"), 5, 6, 22, 2)
     }
+    bloom = {
+        param($g)
+        Tile $g "ffd6e4" "ffeccf"
+        $g.DrawLine((Pen "4caa58" 2), 16, 20, 16, 11)
+        $g.FillEllipse((Brush "4caa58"), 16, 14, 5, 3)
+        foreach ($a in 0, 72, 144, 216, 288) { $r = $a * [Math]::PI / 180; $g.FillEllipse((Brush "ff6eaa"), [float](16 + 4.2 * [Math]::Sin($r) - 3), [float](9 - 4.2 * [Math]::Cos($r) - 3), 6, 6) }
+        $g.FillEllipse((Brush "ffd250"), 13.5, 6.5, 5, 5)
+        $p = New-Object Drawing.Drawing2D.GraphicsPath
+        $p.AddLines([Drawing.PointF[]]@((New-Object Drawing.PointF(9, 20)), (New-Object Drawing.PointF(23, 20)), (New-Object Drawing.PointF(21, 28)), (New-Object Drawing.PointF(11, 28))))
+        $p.CloseFigure(); $g.FillPath((Brush "d6764f"), $p)
+        $g.FillRectangle((Brush "e88c64"), 8, 19, 16, 3)
+        $g.FillEllipse((Brush "46281e"), 13, 23, 1.6, 1.6); $g.FillEllipse((Brush "46281e"), 17.4, 23, 1.6, 1.6)
+    }
     qwenrunner = {
         param($g)
         Tile $g "8a5cf0" "e8649a"
@@ -89,6 +102,16 @@ $draw = @{
             $g.FillRectangle((Brush "100c22"), [float]($x + 0.9), [float]($y + 0.9), 4.6, 3.6)
             $g.FillRectangle((Brush "e8e0ff"), [float]($x + 1.4), [float]($y + 1.5), 2.2, 0.8)
             $g.FillRectangle((Brush "e8e0ff" 150), [float]($x + 1.4), [float]($y + 2.8), 3.4, 0.7) } }
+    }
+    thousand = {
+        param($g)
+        Tile $g "1a1830" "0a0a14"
+        for ($r = 0; $r -lt 5; $r++) { for ($c = 0; $c -lt 5; $c++) {
+            $h = ($r * 5 + $c) * 14.4
+            $col = [Drawing.Color]::FromArgb(255, [int](127 + 127 * [Math]::Cos($h * [Math]::PI / 180)), [int](127 + 127 * [Math]::Cos(($h - 120) * [Math]::PI / 180)), [int](127 + 127 * [Math]::Cos(($h + 120) * [Math]::PI / 180)))
+            $x = [float](4.5 + $c * 4.8); $y = [float](5 + $r * 4.6)
+            $g.FillRectangle((New-Object Drawing.SolidBrush $col), $x, $y, 4, 3.6)
+            $g.FillRectangle((Brush "ffffff" 200), [float]($x + 0.8), [float]($y + 1.2), 1.8, 0.6) } }
     }
     bricks = {
         param($g)

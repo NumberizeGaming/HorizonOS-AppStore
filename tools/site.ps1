@@ -1,4 +1,4 @@
-# Makes the website (index.html, app/<id>.html, make.html) from apps.json.
+# Makes the website (index.html, app/<id>.html, make.html, serenity.html) from apps.json.
 # Pages are plain HTML first, so they read well in Horizon Browser (no CSS, no JavaScript there),
 # and style.css + a little script dress them up in other browsers.
 $ErrorActionPreference = "Stop"
@@ -29,7 +29,7 @@ function Page($title, $base, $body, $desc) {
 <header class="top">
 <div class="wrap bar">
 <a class="brand" href="${base}index.html"><img src="${base}icons/store.png" width="32" height="32" alt=""> <b>HorizonOS Application Store</b></a>
-<nav class="links"> &nbsp; <a href="${base}index.html#apps">Apps</a> &nbsp;|&nbsp; <a href="${base}index.html#install">How to install</a> &nbsp;|&nbsp; <a href="${base}make.html">Make an app</a> &nbsp;|&nbsp; <a href="$os">HorizonOS</a></nav>
+<nav class="links"> &nbsp; <a href="${base}index.html#apps">Apps</a> &nbsp;|&nbsp; <a href="${base}index.html#install">How to install</a> &nbsp;|&nbsp; <a href="${base}make.html">Make an app</a> &nbsp;|&nbsp; <a href="${base}serenity.html">Serenity Studio</a> &nbsp;|&nbsp; <a href="$os">HorizonOS</a></nav>
 </div>
 </header>
 $body
@@ -97,6 +97,7 @@ Double-click it there in Files to run it. You can also download apps on another 
 <h2>Make your own</h2>
 <p>Apps are written in C with the HorizonOS SDK: windows, drawing, mouse and keys, files and sound, in one small header.
 <a href="make.html">Read how to make an app and add it to the store</a>.</p>
+<p>Or make one the easy way, with no compiler at all: <a href="serenity.html">Serenity Studio</a>, built into HorizonOS 2.0 and also on Windows.</p>
 </main>
 <script>
 (function () {
@@ -165,6 +166,7 @@ $others
 $body = @"
 <main class="wrap prose">
 <h1>Make an app for HorizonOS</h1>
+<p><b>New to making apps?</b> Try <a href="serenity.html">Serenity Studio</a> first: a simpler language, no setup, and Run shows your app at once.</p>
 <p>A HorizonOS app is a small C program built with the SDK in this store's <a href="$repo/tree/main/sdk">sdk folder</a>.
 It gets a window and a table of functions from the system (drawing, mouse and keys, files, sound, pictures)
 and nothing else, so an app built today keeps working on later versions.</p>
@@ -204,4 +206,50 @@ Please keep apps friendly, original and your own work.</p>
 </main>
 "@
 Write-Page "make.html" (Page "Make an app - HorizonOS Application Store" "" $body "How to make an app for HorizonOS with the SDK.")
-Write-Host "site: index.html, make.html and $($apps.Count) app pages"
+# ---------------------------------------------------------------- Serenity Studio
+$studio = "https://github.com/NumberizeGaming/SerenityStudio"
+$body = @"
+<main class="wrap prose">
+<h1>Make an app with Serenity Studio</h1>
+<p>The easy way to make an app: <b>Serenity Studio</b> and its small, friendly language, <b>Serenity</b>.
+No compiler, no setup. Write a few lines, press Run, and your app is on the screen.</p>
+<p class="shot"><img src="shots/serenity-studio.png" alt="Serenity Studio for Windows"></p>
+
+<h2>Where to get it</h2>
+<ul>
+<li><b>On HorizonOS 2.0</b> it's built in: open <b>Serenity Studio</b> from Start (or Activities on Omicron). Run starts your app right on the system.</li>
+<li><b>On Windows</b>, get <a href="$studio">Serenity Studio for Windows</a>. Run opens your app in openHorizon, the open-source base of HorizonOS, in a window on your PC.</li>
+</ul>
+
+<h2>A whole app</h2>
+<pre># Count the clicks.
+window("Hello", 360, 240)
+var clicks = 0
+
+on draw
+    clear(rgb(232, 245, 238))
+    text(20, 20, "Hello from Serenity!", teal, 2)
+    text(20, 80, "You clicked " + clicks + " times.", black)
+end
+
+on click(x, y)
+    clicks = clicks + 1
+    beep(440 + clicks * 20, 80)
+end</pre>
+<p>A Serenity program makes a window, keeps some variables and reacts to events: <code>on start</code>, <code>on tick</code> (30 times a second),
+<code>on draw</code>, <code>on click</code>, <code>on move</code>, <code>on release</code> and <code>on key</code>.
+It draws with <code>clear</code>, <code>rect</code>, <code>circle</code>, <code>line</code> and <code>text</code>, and keeps things between runs with <code>save</code> and <code>load</code>.
+The Guide button in the Studio shows the whole language on one page.</p>
+<p class="shot"><img src="shots/serenity-run.png" alt="The Paint example running in openHorizon, from Serenity Studio for Windows"></p>
+
+<h2>Share it</h2>
+<p><b>Export app</b> makes a <code>.hzapp</code> file, the same kind as every app in this store. It runs on HorizonOS 2.0:
+copy it over and double-click it in Files. To put it in the store, send it with its <code>.ser</code> source as a pull request to
+<a href="$repo">the store's repository</a>.</p>
+
+<h2>Want more?</h2>
+<p>Apps can also be written in C with the SDK: <a href="make.html">read how</a>. C apps run on ParadiseOS too, and can use files, pictures and sound directly.</p>
+</main>
+"@
+Write-Page "serenity.html" (Page "Serenity Studio - HorizonOS Application Store" "" $body "Make apps for HorizonOS the easy way, with Serenity Studio and the Serenity language.")
+Write-Host "site: index.html, make.html, serenity.html and $($apps.Count) app pages"

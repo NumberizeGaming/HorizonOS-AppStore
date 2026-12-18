@@ -60,6 +60,16 @@
     "how": "It starts by itself. When it's done, click a screen to zoom in and type, and Back to all 100 to return. Run again (or R) runs the benchmark again."
   },
   {
+    "id": "thousand",
+    "name": "Thousand Horizons",
+    "author": "HorizonOS",
+    "version": "1.0",
+    "category": "Fun",
+    "short": "Hundred Horizons, but a thousand. 1000 openHorizon computers on 40 colourful pages.",
+    "about": "A hundred openHorizon VMs was fun. So what about a thousand? Thousand Horizons builds 1000 whole computers inside your computer, each with its own processor, memory, screen and keyboard, boots openHorizon on all of them at the same time, and types ver, mem and date into every single one. You see them 25 at a time, in a 5 by 5 grid, on 40 pages. Every page has its own colour, going all the way around the rainbow, and every computer on it has its own shade of that colour as its background, so no two of the 1000 look the same. The page bar along the bottom fills up as each page's computers finish. Your PC gets a score out of 1000: every VM is worth 1 point, a third for booting, a third for running the commands, and a third for keeping its screen moving without freezing for more than a second. Ranks go from Literally a toaster up to Supercomputer. When it's done, click any screen to climb inside and use that openHorizon yourself. Needs about 800 MB of memory and a good bit of patience, which is still a bargain for 1000 computers.",
+    "how": "It starts by itself. Left and Right (or Page Up and Page Down) turn the page, or click a page in the bar. Click a screen to zoom in and type, and Back to the page to return. Run again (or R) runs it again."
+  },
+  {
     "id": "qwenrunner",
     "name": "QwenRunner",
     "author": "HorizonOS",
@@ -68,5 +78,15 @@
     "short": "Chat with a Qwen AI model, running right on your PC. No internet needed.",
     "about": "QwenRunner runs Qwen language models (GGUF files, Q8_0, Q4_0, F16 or F32) on your own processor, with no internet connection and no account. Ask it questions, have it write a poem, or just chat. Qwen2.5 0.5B Instruct (qwen2.5-0.5b-instruct-q8_0.gguf, about 645 MB, Apache 2.0 licence, from huggingface.co/Qwen) is a good one to start with: it needs about 1 GB of memory. The NewBliss CD has that model built in, so with the NewBliss CD in the drive QwenRunner finds it by itself.",
     "how": "Put a .gguf model in Documents, Downloads or a Models folder, or on a drive. QwenRunner lists the models it finds: click one to load it. Type a message and press Enter. Stop ends a reply early, and New chat starts over."
+  },
+  {
+    "id": "bloom",
+    "name": "Little Bloom",
+    "author": "HorizonOS",
+    "version": "1.0",
+    "category": "Fun",
+    "short": "A flower in a pot that blooms when you take breaks, and droops when you don't.",
+    "about": "Meet your new desk buddy: a smiley flowerpot sitting on its very own little taskbar. Little Bloom is a virtual pet that cares about your screen time. Every minute your PC is switched off, the flower grows, from a tiny sprout to a bud to a big pink flower, until it's in full bloom and sparkling. But stay on your PC for more than 2 hours in one go and it starts to droop: the stem bends, the petals fade, the sky gets sleepy and the pot stops smiling. It'll even tap you on the shoulder and suggest a break. Switch off for a while and it perks right back up. Click it to give it a pat. Your flower is saved in the HorizonOS folder on your USB stick, right next to your settings, so it remembers you between restarts.",
+    "how": "Open it and leave it be. Take breaks and it blooms; 2 hours or more of screen time in one go and it droops. Click the flower to pat it. Keep a USB stick plugged in so it remembers your flower when you switch off."
   }
 ]
