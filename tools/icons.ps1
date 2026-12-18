@@ -70,6 +70,26 @@ $draw = @{
         foreach ($k in 1, 2, 4, 5) { $g.FillRectangle((Brush "201c2c"), [float](5 + $k * 22 / 6 - 1.6), 8, 3.2, 10) }
         $g.FillRectangle((Brush "ffd166"), 5, 6, 22, 2)
     }
+    qwenrunner = {
+        param($g)
+        Tile $g "8a5cf0" "e8649a"
+        $g.FillPath((Brush "ffffff" 240), (RoundRect 5 7 18 12 4))
+        $g.FillPolygon((Brush "ffffff" 240), [Drawing.PointF[]]@((New-Object Drawing.PointF(9, 18.5)), (New-Object Drawing.PointF(14, 18.5)), (New-Object Drawing.PointF(8, 23))))
+        foreach ($x in 9, 13.2, 17.4) { $g.FillEllipse((Brush "8a5cf0"), [float]$x, 11.6, 2.6, 2.6) }
+        $g.FillPath((Brush "3a1f6e" 220), (RoundRect 15 17 12 9 3))
+        $g.DrawLine((Pen "ffd0e8" 1.2), 18, 21.5, 24, 21.5)
+    }
+    hundred = {
+        param($g)
+        Tile $g "2a2350" "100c22"
+        $cols = @("7a5ce0", "9a60d8", "c064c0", "e064a8", "f86496", "7a5ce0", "a862d0", "d864b0", "f86496")
+        for ($r = 0; $r -lt 3; $r++) { for ($c = 0; $c -lt 3; $c++) {
+            $x = [float](5.5 + $c * 7.4); $y = [float](6 + $r * 7)
+            $g.FillRectangle((Brush $cols[$r * 3 + $c]), $x, $y, 6.4, 5.4)
+            $g.FillRectangle((Brush "100c22"), [float]($x + 0.9), [float]($y + 0.9), 4.6, 3.6)
+            $g.FillRectangle((Brush "e8e0ff"), [float]($x + 1.4), [float]($y + 1.5), 2.2, 0.8)
+            $g.FillRectangle((Brush "e8e0ff" 150), [float]($x + 1.4), [float]($y + 2.8), 3.4, 0.7) } }
+    }
     bricks = {
         param($g)
         Tile $g "1c2148" "0c0e20"

@@ -23,6 +23,10 @@ On HorizonOS 1.5.2 and older, the file is saved to `/Downloads`. Open it from Fi
 | Stopwatch | Laps and a countdown timer with a chime. |
 | Pocket Piano | Two octaves you can play with the mouse or keyboard. |
 | Fireworks | The example app from the SDK. |
+| Hundred Horizons | A benchmark that boots 100 openHorizon VMs at once and scores your PC out of 100. |
+| QwenRunner | Chat with a Qwen AI model, running on your own PC. Bring your own .gguf model. |
+
+Hundred Horizons carries the data sectors of [openHorizon](https://github.com/NumberizeGaming/openHorizon) 1.0 (MIT licence) in `src/hundred/disc.h`, made by `tools/disc.ps1`. QwenRunner doesn't include a model: Qwen2.5 0.5B Instruct (Apache 2.0) from [huggingface.co/Qwen](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) is a good first one.
 
 ## Making an app
 

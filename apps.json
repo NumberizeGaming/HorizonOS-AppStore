@@ -48,5 +48,25 @@
     "short": "Click to launch fireworks. The example app from the SDK.",
     "about": "Rockets fly up and burst into colour, with a little crackle. Fireworks also comes with HorizonOS in the Apps folder, and its source code is the starting point for making your own app.",
     "how": "Click anywhere to launch a rocket at that spot. Space launches one in the middle."
+  },
+  {
+    "id": "hundred",
+    "name": "Hundred Horizons",
+    "author": "HorizonOS",
+    "version": "1.0",
+    "category": "Fun",
+    "short": "A benchmark that boots 100 openHorizon computers at once. Because why not.",
+    "about": "What's better than 1 openHorizon VM? A hundred openHorizon VMs! Hundred Horizons builds 100 whole computers inside your computer, each with its own processor, memory, screen and keyboard, and boots openHorizon on every single one of them at the same time. Then it types ver, mem and date into all 100, because a computer you can't boss around isn't much fun. Your PC gets a score out of 100: every VM is worth 1 point, a third for booting, a third for running the commands, and a third for keeping its screen moving without freezing for more than a second. Then comes your rank, anywhere from Literally a toaster up to Data centre in a box. When it's done, click any of the 100 screens to climb inside and use that openHorizon yourself. Needs about 80 MB of memory, which is honestly pretty cheap for 100 computers.",
+    "how": "It starts by itself. When it's done, click a screen to zoom in and type, and Back to all 100 to return. Run again (or R) runs the benchmark again."
+  },
+  {
+    "id": "qwenrunner",
+    "name": "QwenRunner",
+    "author": "HorizonOS",
+    "version": "1.0",
+    "category": "Productivity",
+    "short": "Chat with a Qwen AI model, running right on your PC. No internet needed.",
+    "about": "QwenRunner runs Qwen language models (GGUF files, Q8_0, Q4_0, F16 or F32) on your own processor, with no internet connection and no account. Ask it questions, have it write a poem, or just chat. Qwen2.5 0.5B Instruct (qwen2.5-0.5b-instruct-q8_0.gguf, about 645 MB, Apache 2.0 licence, from huggingface.co/Qwen) is a good one to start with: it needs about 1 GB of memory. The NewBliss CD has that model built in, so with the NewBliss CD in the drive QwenRunner finds it by itself.",
+    "how": "Put a .gguf model in Documents, Downloads or a Models folder, or on a drive. QwenRunner lists the models it finds: click one to load it. Type a message and press Enter. Stop ends a reply early, and New chat starts over."
   }
 ]
