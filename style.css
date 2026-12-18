@@ -1,0 +1,140 @@
+/* HorizonOS Application Store. The pages are plain HTML tables underneath (that's what
+   Horizon Browser shows); this turns them into cards and grids in other browsers. */
+:root {
+  --ink: #241c3a; --soft: #6b6385; --line: #e6e1f2; --bg: #f7f5fc; --card: #fff;
+  --accent: #7b4fe0; --accent2: #c14fd6; --sun: #ffb35c;
+  --radius: 18px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; margin: 2.4rem 0 1rem; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* top bar */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.bar { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 1.05rem; }
+.brand:hover { text-decoration: none; }
+.links { font-size: 0; display: flex; gap: 4px; }      /* hides the " | " kept for Horizon Browser */
+.links a { font-size: 0.95rem; color: var(--soft); padding: 6px 12px; border-radius: 999px; }
+.links a:hover { background: #efe9fb; color: var(--ink); text-decoration: none; }
+
+/* the sunset at the top of the home page */
+.hero {
+  color: #fff; padding: 56px 0 64px;
+  background:
+    radial-gradient(circle at 78% 118%, #ffd27a 0, #ff9a5c 14%, transparent 30%),
+    linear-gradient(170deg, #241654 0%, #5b2a8c 42%, #c4467f 78%, #ff8a6a 100%);
+}
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 0 0 12px; }
+.hero .lead { font-size: 1.15rem; max-width: 620px; opacity: 0.92; margin: 0 0 32px; }
+.hero a { color: #fff; }
+.feature {
+  border-collapse: separate; border-spacing: 0; max-width: 640px;
+  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius); backdrop-filter: blur(6px);
+}
+.feature td { padding: 20px; vertical-align: middle; }
+.feature td:first-child { padding-right: 0; }
+.feature img { display: block; border-radius: 22px; box-shadow: 0 10px 30px rgba(20, 0, 50, 0.35); }
+.feature h2 { margin: 2px 0 6px; font-size: 1.6rem; }
+.feature p { margin: 0 0 10px; }
+.kicker { text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.12em; opacity: 0.8; }
+
+/* buttons */
+.btn {
+  display: inline-block; padding: 8px 18px; border-radius: 999px; font-weight: 600; color: #fff !important;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 4px 14px rgba(123, 79, 224, 0.35); transition: transform .12s, box-shadow .12s;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(123, 79, 224, 0.45); }
+.btn.big { padding: 11px 26px; font-size: 1.05rem; }
+.hero .btn { background: #fff; color: var(--accent) !important; box-shadow: 0 6px 20px rgba(20, 0, 50, 0.3); }
+
+/* search and categories */
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; }
+.tools input {
+  flex: 1 1 220px; max-width: 320px; padding: 9px 14px; font: inherit; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff; outline: none;
+}
+.tools input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(123, 79, 224, 0.15); }
+.chip {
+  font: inherit; font-size: 0.9rem; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: #fff; color: var(--soft);
+}
+.chip:hover { border-color: var(--accent); color: var(--ink); }
+.chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.none { color: var(--soft); }
+
+/* app cards: each table row becomes a card */
+.grid, .grid tbody { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.grid { display: block; }
+.card {
+  display: grid; grid-template-columns: 64px 1fr; grid-template-rows: 1fr auto; grid-template-areas: "ic txt" "dl dl"; gap: 6px 16px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
+  transition: transform .15s, box-shadow .15s;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(60, 30, 120, 0.1); }
+.card td { display: block; padding: 0; }
+.card .ic { grid-area: ic; }
+.card .ic img { display: block; border-radius: 15px; }
+.card .txt { grid-area: txt; }
+.card .txt h3 { margin: 2px 0 2px; font-size: 1.1rem; }
+.card .txt h3 a { color: var(--ink); }
+.card .txt p { margin: 0; color: var(--soft); font-size: 0.95rem; }
+.card .txt p.cat { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
+.card .dl { grid-area: dl; display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.card .dl br { display: none; }
+.card .dl small { color: var(--soft); }
+
+/* how to install */
+.steps, .steps tbody, .steps tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.steps, .steps tbody { display: block; }
+.steps td { display: block; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.steps h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.steps p { margin: 0; color: var(--soft); }
+.note { color: var(--soft); font-size: 0.95rem; }
+
+/* an app's own page */
+.crumbs { color: var(--soft); font-size: 0.9rem; margin: 28px 0 8px; }
+.apphead { border-collapse: collapse; margin-bottom: 8px; }
+.apphead td { vertical-align: top; padding: 8px 24px 8px 0; }
+.apphead img { display: block; border-radius: 26px; box-shadow: 0 12px 30px rgba(60, 30, 120, 0.2); }
+.apphead h1 { margin: 4px 0 4px; font-size: 2.2rem; }
+.apphead .by { color: var(--soft); margin: 0 0 8px; }
+.apphead small { color: var(--soft); }
+.shot img { max-width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(40, 20, 90, 0.18); }
+.info { border-collapse: collapse; min-width: min(100%, 520px); background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+.info th, .info td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.info th { width: 140px; color: var(--soft); font-weight: 500; }
+.info tr:last-child th, .info tr:last-child td { border-bottom: 0; }
+
+/* making apps */
+.prose { max-width: 780px; }
+.prose h1 { font-size: 2.2rem; margin-top: 36px; }
+pre {
+  background: #1d1830; color: #eae6ff; padding: 16px 18px; border-radius: 14px; overflow-x: auto;
+  font: 14px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+code { background: #efe9fb; padding: 1px 6px; border-radius: 6px; font-size: 0.92em; }
+
+.foot { color: var(--soft); font-size: 0.92rem; margin-top: 48px; padding-bottom: 32px; }
+.foot hr { border: 0; border-top: 1px solid var(--line); margin-bottom: 20px; }
+
+@media (max-width: 640px) {
+  .links a { padding: 6px 8px; }
+  .links a:nth-child(n+3) { display: none; }
+  .apphead td { display: block; }
+  .brand b { font-size: 0.95rem; }
+}

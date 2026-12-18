@@ -1,0 +1,52 @@
+[
+  {
+    "id": "bricks",
+    "name": "Brick Bounce",
+    "author": "HorizonOS",
+    "version": "1.0",
+    "category": "Games",
+    "short": "Bounce the ball and clear the bricks. Nine levels.",
+    "about": "Steer the paddle with the mouse or the arrow keys and keep the ball in play. Where the ball lands on the paddle sets its angle. Later levels bring new layouts, faster balls and bricks that take two hits.",
+    "how": "Move the mouse to steer. Click or press Space to launch the ball. Esc closes the game."
+  },
+  {
+    "id": "notes",
+    "name": "Sticky Notes",
+    "author": "HorizonOS",
+    "version": "1.0",
+    "category": "Productivity",
+    "short": "A note that saves itself to your Documents.",
+    "about": "A bright paper note for lists, reminders and ideas. Everything you type is saved by itself to Documents/Sticky Notes.txt, so it's still there next time. Pick from four paper colours.",
+    "how": "Just type. Click the coloured dots at the top to change the paper. Arrow keys, Home and End move the cursor."
+  },
+  {
+    "id": "stopwatch",
+    "name": "Stopwatch",
+    "author": "HorizonOS",
+    "version": "1.0",
+    "category": "Utilities",
+    "short": "A stopwatch with laps, and a countdown timer that chimes.",
+    "about": "Time anything to the hundredth of a second and keep up to 99 laps. The fastest lap shows in green and the slowest in red. The Timer tab counts down and chimes until you press OK.",
+    "how": "Space starts and stops. L adds a lap. R resets. Tab switches between Stopwatch and Timer."
+  },
+  {
+    "id": "piano",
+    "name": "Pocket Piano",
+    "author": "HorizonOS",
+    "version": "1.0",
+    "category": "Music",
+    "short": "Two octaves to play with the mouse or your keyboard.",
+    "about": "Twenty-five keys from C4 to C6 with three sounds: Soft, Bright and Buzzy. Slide the mouse along the keys with the button held down, or play with your keyboard like a tracker.",
+    "how": "Low octave: Z S X D C V G B H N J M. High octave: Q 2 W 3 E R 5 T 6 Y 7 U I. Tab changes the sound."
+  },
+  {
+    "id": "fireworks",
+    "name": "Fireworks",
+    "author": "HorizonOS",
+    "version": "1.0",
+    "category": "Fun",
+    "short": "Click to launch fireworks. The example app from the SDK.",
+    "about": "Rockets fly up and burst into colour, with a little crackle. Fireworks also comes with HorizonOS in the Apps folder, and its source code is the starting point for making your own app.",
+    "how": "Click anywhere to launch a rocket at that spot. Space launches one in the middle."
+  }
+]
